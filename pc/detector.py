@@ -120,8 +120,12 @@ class Detector:
         ox, oy = 0, 0
         if self.cropRect is not None:
             x, y, w, h = self.cropRect
+            self.img = img[y:y + h, x:x + w]
             img = img[y:y + h, x:x + w]
             ox, oy = x, y
+        else:
+            self.cropRect = cv2.selectROI("Select Area", img, fromCenter=False, showCrosshair=True)
+            cv2.destroyWindow("Select Area")
 
         hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
         combined = np.zeros(hsv.shape[:2], dtype=np.uint8)
