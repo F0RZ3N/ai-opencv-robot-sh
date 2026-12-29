@@ -1,0 +1,4 @@
+# PC-сторона. На EV3 ничего ставить не нужно — там pybricks MicroPython.
+numpy>=1.24
+opencv-python>=4.7        # для тестов/сервера без GUI подойдёт opencv-python-headless
+pytest>=7.0               # только для тестов
